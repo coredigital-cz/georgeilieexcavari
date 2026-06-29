@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicii Debarasare Completă, Demolări și Evacuare Moloz — George Ilie</title>
+<meta name="description" content="Debarasăm orice: moloz, mobilă veche, deșeuri construcții, crengi și electrocasnice. Oferim factură fiscală. Program NON-STOP.">
+
+<!-- Open Graph / Social -->
+<meta property="og:title" content="Debarasări și Demolări Profesionale — George Ilie">
+<meta property="og:description" content="Evacuare moloz, mobilă veche, deșeuri și resturi vegetale. Pregătire apartamente, decopertări și demolări. Program NON-STOP cu factură fiscală.">
+<meta property="og:type" content="website">
+
+<!-- Tailwind + GSAP for animations -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+:root {
+  --brand: #4f46e5;        /* Indigo */
+  --brand-dark: #3730a3;   /* Indigo închis */
+  --accent: #f43f5e;       /* Roz-roșu neon pentru contrast */
+  --bg: #090d16;           /* Negru-albăstrui profund */
+  --surface: #111827;      /* Carduri gri închis */
+  --text: #ffffff;
+  --text-dim: #9ca3af;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── Background Blobs ── */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: -1;
+}
+.blob-1 { width: 550px; height: 550px; background: linear-gradient(135deg, var(--brand), #06b6d4); top: -150px; left: -100px; animation: float 20s infinite ease-in-out; }
+.blob-2 { width: 500px; height: 500px; background: linear-gradient(135deg, var(--accent), #9333ea); bottom: -100px; right: -100px; animation: float 25s infinite ease-in-out reverse; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, -40px) scale(1.1); }
+}
+
+/* ── Navigation ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  backdrop-filter: blur(16px);
+  background: rgba(9, 13, 22, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+nav .logo { font-weight: 900; font-size: 1.25rem; background: linear-gradient(135deg, #fff 30%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+nav ul { display: flex; gap: 24px; list-style: none; align-items: center; }
+nav a { color: var(--text-dim); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+nav a:hover { color: var(--accent); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--accent), #e11d48); color: #fff !important;
+  padding: 10px 20px; border-radius: 10px; font-weight: 700;
+  box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+  transition: all 0.2s;
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(244, 63, 94, 0.5); }
+.badge-nonstop { background: #10b981; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.05em; }
+
+@media (max-width: 768px) { nav ul { display: none; } }
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 140px 24px 60px;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 24px;
+  background: linear-gradient(135deg, #ffffff 40%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--text-dim); max-width: 800px; margin: 0 auto 40px; }
+.hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+.btn-primary, .btn-secondary {
+  padding: 16px 36px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s; border: none; cursor: pointer;
+}
+.btn-primary { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; box-shadow: 0 10px 30px -10px var(--brand); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -10px var(--brand); }
+.btn-secondary { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); }
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-3px); border-color: var(--accent); }
+
+/* ── Stats strip ── */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; max-width: 1000px; margin: 40px auto 0; padding: 0 24px; }
+.stat { text-align: center; background: rgba(17, 24, 39, 0.6); padding: 20px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.04); backdrop-filter: blur(8px); }
+.stat .num { font-size: 2rem; font-weight: 900; color: var(--accent); display: block; margin-bottom: 2px; }
+.stat .label { color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+
+/* ── Sections ── */
+section { padding: 90px 24px; max-width: 1200px; margin: 0 auto; }
+.section-title { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 900; letter-spacing: -0.02em; text-align: center; margin-bottom: 12px; background: linear-gradient(135deg, #fff 50%, var(--brand) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.section-subtitle { color: var(--text-dim); text-align: center; max-width: 700px; margin: 0 auto 56px; font-size: 1.05rem; }
+
+/* ── Services ── */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.service-card { background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 20px; padding: 36px; transition: all 0.3s; position: relative; overflow: hidden; }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--brand), var(--accent)); transform: translateX(-100%); transition: transform 0.4s; }
+.service-card:hover { transform: translateY(-6px); border-color: rgba(244, 63, 94, 0.3); box-shadow: 0 15px 35px rgba(244, 63, 94, 0.1); }
+.service-card:hover::before { transform: translateX(0); }
+.service-icon { width: 56px; height: 56px; border-radius: 12px; background: rgba(244, 63, 94, 0.1); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: bold; color: var(--accent); margin-bottom: 24px; }
+.service-card h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; }
+.service-card p { color: var(--text-dim); font-size: 0.95rem; }
+.service-list { margin-top: 14px; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.service-tag { background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; color: #e5e7eb; font-weight: 500; border: 1px solid rgba(255,255,255,0.05); }
+
+/* ── Gallery ── */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.gallery-item { aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; position: relative; cursor: pointer; background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.04); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9, 13, 22, 0.9) 0%, transparent 65%); opacity: 0; transition: opacity 0.3s; }
+.gallery-item:hover::after { opacity: 1; }
+.gallery-caption { position: absolute; bottom: 20px; left: 20px; right: 20px; color: #fff; font-weight: 700; opacity: 0; transition: opacity 0.3s; z-index: 1; font-size: 0.95rem; }
+.gallery-item:hover .gallery-caption { opacity: 1; }
+
+/* ── Reviews ── */
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.review-card { background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 20px; padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+.review-stars { color: #f59e0b; font-size: 1.1rem; margin-bottom: 12px; letter-spacing: 2px; }
+.review-text { font-style: italic; margin-bottom: 24px; color: #e5e7eb; font-size: 0.98rem; }
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--accent)); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; }
+.review-author-name { font-weight: 700; font-size: 0.95rem; display: block; }
+.review-author-meta { font-size: 0.8rem; color: var(--text-dim); }
+
+/* ── Contact ── */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+@media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; gap: 32px; } }
+.contact-info { display: flex; flex-direction: column; gap: 16px; }
+.contact-item { display: flex; align-items: center; gap: 16px; padding: 20px; background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 16px; text-decoration: none; color: var(--text); transition: all 0.2s; }
+.contact-item:hover { border-color: var(--accent); transform: translateX(6px); }
+.contact-item-icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(244, 63, 94, 0.1); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--accent); }
+.contact-item-text { display: flex; flex-direction: column; }
+.contact-item-label { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+.contact-item-value { font-weight: 700; font-size: 1.05rem; }
+
+.contact-form { background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 20px; }
+.contact-form label { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 4px; font-weight: 600; }
+.contact-form input, .contact-form textarea { background: rgba(9, 13, 22, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text); padding: 14px; border-radius: 10px; font-family: inherit; font-size: 0.95rem; transition: border-color 0.2s; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
+.contact-form textarea { resize: vertical; min-height: 110px; }
+
+/* ── Footer ── */
+footer { border-top: 1px solid rgba(255, 255, 255, 0.06); padding: 40px 24px; text-align: center; color: var(--text-dim); font-size: 0.9rem; background: rgba(9, 13, 22, 0.4); }
+
+/* ── WhatsApp Float ── */
+.whatsapp-float { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; text-decoration: none; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4); z-index: 100; transition: transform 0.2s; }
+.whatsapp-float:hover { transform: scale(1.1); }
+
+/* ── Chatbot ── */
+.chatbot-toggle { position: fixed; bottom: 24px; left: 24px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--accent)); color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4); z-index: 100; transition: transform 0.2s; }
+.chatbot-toggle:hover { transform: scale(1.1); }
+.chatbot-window { position: fixed; bottom: 96px; left: 24px; width: 350px; max-width: calc(100vw - 48px); height: 460px; background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; display: none; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.4); z-index: 100; overflow: hidden; }
+.chatbot-window.open { display: flex; animation: slideUp 0.25s ease-out; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.chatbot-header { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); padding: 16px; display: flex; align-items: center; gap: 10px; }
+.chatbot-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.chat-msg { padding: 10px 14px; border-radius: 14px; max-width: 85%; font-size: 0.9rem; }
+.chat-msg.bot { background: rgba(255,255,255,0.05); align-self: flex-start; border-bottom-left-radius: 4px; }
+.chat-msg.user { background: var(--brand); align-self: flex-end; border-bottom-right-radius: 4px; }
+.chatbot-input { display: flex; gap: 6px; padding: 12px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.chatbot-input input { flex: 1; background: rgba(9, 13, 22, 0.5); border: 1px solid rgba(255, 255, 255, 0.08); color: #fff; padding: 10px; border-radius: 8px; font-size: 0.9rem; }
+.chatbot-input button { background: var(--brand); color: #fff; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.chatbot-quick-replies { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px; }
+.chatbot-quick-replies button { background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.2); color: #fecdd3; padding: 4px 10px; border-radius: 14px; font-size: 0.8rem; cursor: pointer; }
+.chatbot-quick-replies button:hover { background: var(--accent); color: #fff; }
+
+.reveal { opacity: 0; transform: translateY(30px); }
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="logo">George Ilie <span class="badge-nonstop">NON-STOP</span></div>
+  <ul>
+    <li><a href="#servicii">Servicii debarasare</a></li>
+    <li><a href="#demolari">Pregătire & Demolări</a></li>
+    <li><a href="#contact">Solicită Factură / Preț</a></li>
+    <li><a href="tel:0754350623" class="nav-cta">Apelează acum</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div>
+    <h1 class="reveal">Debarasăm Orice, Evacuăm Moloz și Demolăm Rapid</h1>
+    <p class="reveal">Servicii complete și curate de evacuare mobilă veche, deșeuri din construcții, electrocasnice și resturi vegetale. Toate lucrurile ajung garantat și sigur la groapa de gunoi. Oferim <strong>FACTURĂ FISCALĂ</strong> la cerere!</p>
+    <div class="hero-ctas reveal">
+      <a href="https://wa.me/40754350623" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.005 21.79h-.005a9.847 9.847 0 0 1-5.031-1.378l-.361-.214-3.741.981.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.892c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652a12.062 12.062 0 0 0 5.71 1.447h.006c6.585 0 11.946-5.336 11.949-11.896 0-3.176-1.24-6.165-3.495-8.411"/></svg>
+        WhatsApp Non-Stop
+      </a>
+      <a href="tel:0754350623" class="btn-secondary">Sună acum: 0754 435 0623</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats reveal">
+  <div class="stat"><span class="num">24/7</span><span class="label">Program Non-Stop</span></div>
+  <div class="stat"><span class="num">Factură</span><span class="label">Legalitate 100%</span></div>
+  <div class="stat"><span class="num">Sigur</span><span class="label">Descărcare la groapa de gunoi</span></div>
+  <div class="stat"><span class="num">Cele mai mici</span><span class="label">Prețuri din piață</span></div>
+</div>
+
+<!-- Services Debarasare -->
+<section id="servicii">
+  <h2 class="section-title reveal">Servicii Complete de Debarasare</h2>
+  <p class="section-subtitle reveal">Eliberăm orice tip de spațiu la cele mai accesibile prețuri. Scăpați rapid de obiectele nefolositoare.</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🗑️</div>
+      <h3>Evacuare și Debarasare Orice</h3>
+      <p>Luăm mobilă veche, deșeuri provenite din renovări, electrocasnice nefuncționale sau defecte și orice alte lucruri voluminoase de care doriți să scăpați definitiv.</p>
+      <div class="service-list">
+        <span class="service-tag">Mobilă veche</span>
+        <span class="service-tag">Electrocasnice</span>
+        <span class="service-tag">Diferite obiecte</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🍃</div>
+      <h3>Resturi Vegetale & Crengi</h3>
+      <p>Curățăm curți și grădini. Încărcăm și transportăm rapid crengi tăiate, frunze, gazon sau resturi rezultate din toaletarea copacilor și spațiilor verzi.</p>
+      <div class="service-list">
+        <span class="service-tag">Crengi</span>
+        <span class="service-tag">Resturi vegetale</span>
+        <span class="service-tag">Curți</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏢</div>
+      <h3>Eliberare Toate Spațiile</h3>
+      <p>Golim integral apartamente gata de vânzare sau renovare, spații comerciale aglomerate, boxe de bloc, mansarde, pivnițe igrasioase și garaje auto.</p>
+      <div class="service-list">
+        <span class="service-tag">Pivnițe / Boxe</span>
+        <span class="service-tag">Mansarde</span>
+        <span class="service-tag">Spații Comerciale</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Demolari Section -->
+<section id="demolari" style="background: rgba(17, 24, 39, 0.4); border-top: 1px solid rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.03);">
+  <h2 class="section-title reveal">Pregătire Apartamente & Case</h2>
+  <p class="section-subtitle reveal">Executăm lucrări dure de decopertare și demontare interioară cu scule profesionale.</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🔨</div>
+      <h3>Demolări Interioare</h3>
+      <p>Demolăm rapid pereți nestructurali (bca, cărămidă, ghips-carton), debarale vechi din lemn sau zidărie și gheuri de mascare a instalațiilor sanitare.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📐</div>
+      <h3>Decapări & Decopertări</h3>
+      <p>Îndepărtăm gresie, faianță, parchet vechi (laminat sau stratificat), scoatem tocuri de uși interioare și demontăm obiectele sanitare din băi (căzi, lavoare, wc-uri).</p>
+      <div class="service-list">
+        <span class="service-tag">Gresie & Faianță</span>
+        <span class="service-tag">Parchet</span>
+        <span class="service-tag">Tocuri uși / Sanitare</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Galerie -->
+<section id="galerie">
+  <h2 class="section-title reveal">Galerie Lucrări</h2>
+  <p class="section-subtitle reveal">Curățenie exemplară, spații golite complet și transport organizat direct la groapă.</p>
+  <div class="gallery">
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" alt="Debarasare mobila veche" loading="lazy">
+      <div class="gallery-caption">Evacuare mobilă veche apartament</div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Apartament curatat gata de renovare" loading="lazy">
+      <div class="gallery-caption">Spatiu eliberat complet și măturat</div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=600&q=80" alt="Demolare debara pereti interiori" loading="lazy">
+      <div class="gallery-caption">Demolare debarale și gheuri</div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80" alt="Deseuri constructii si moloz in saci" loading="lazy">
+      <div class="gallery-caption">Deseuri sortate pregătite de transport</div>
+    </div>
+  </div>
+</section>
+
+<!-- Recenzii -->
+<section id="recenzii">
+  <h2 class="section-title reveal">Clienți Mulțumiți</h2>
+  <p class="section-subtitle reveal">Iată ce spun persoanele și firmele care au colaborat cu noi pentru debarasări și demolări.</p>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Am sunat sâmbătă seara pentru golirea unui garaj plin de vechituri. Echipa lui George a venit imediat. Foarte rapizi, serioși și prețul a fost excelent. Recomand cu încredere!"</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div class="review-author-info">
+          <span class="review-author-name">Mihai D.</span>
+          <span class="review-author-meta">Client Garaj</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Pentru firma noastră a fost esențial să primim factură fiscală pentru debarasarea spațiului comercial. Totul a decurs perfect, legal și curat. Toate deșeurile au mers la groapă."</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div class="review-author-info">
+          <span class="review-author-name">SC Conex SRL</span>
+          <span class="review-author-meta">Spațiu Comercial</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Au dat jos faianța din bucătărie și au demontat tocurile ușilor vechi într-o dimineață. Curat, fără bătăi de cap și fără timp pierdut. Prețuri accesibile."</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div class="review-author-info">
+          <span class="review-author-name">Andreea T.</span>
+          <span class="review-author-meta">Amenajare Apartament</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2 class="section-title reveal">Contact Non-Stop & Estimare</h2>
+  <p class="section-subtitle reveal">Trimiteți detalii sau fotografii pe WhatsApp pentru un preț corect și rapid în câteva minute.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a href="tel:0754350623" class="contact-item reveal">
+        <div class="contact-item-icon">📞</div>
+        <div class="contact-item-text">
+          <span class="contact-item-label">Sună direct (Non-Stop)</span>
+          <span class="contact-item-value">0754 435 0623</span>
+        </div>
+      </a>
+      <a href="https://wa.me/40754350623" class="contact-item reveal">
+        <div class="contact-item-icon">💬</div>
+        <div class="contact-item-text">
+          <span class="contact-item-label">WhatsApp Online</span>
+          <span class="contact-item-value">Trimite poze cu ce trebuie debarasat</span>
+        </div>
+      </a>
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">🧾</div>
+        <div class="contact-item-text">
+          <span class="contact-item-label">Facilități legale</span>
+          <span class="contact-item-value">Oferim Factură Fiscală la cerere</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" onsubmit="handleFormSubmit(event)">
+      <div>
+        <label for="f-name">Nume / Companie</label>
+        <input id="f-name" type="text" required placeholder="Numele dumneavoastră">
+      </div>
+      <div>
+        <label for="f-phone">Telefon</label>
+        <input id="f-phone" type="tel" required placeholder="07xx xxx xxx">
+      </div>
+      <div>
+        <label for="f-msg">Ce doriți să debarasați sau să demolați?</label>
+        <textarea id="f-msg" required placeholder="Ex: Evacuare mobilă veche din apartament cu 3 camere, etaj 2, doresc factură..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="justify-content:center">Trimite pe WhatsApp pentru preț rapid</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Servicii Debarasare, Evacuare și Demolări Non-Stop. ID Anunț: 236615575. Toate drepturile rezervate.
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/40754350623" class="whatsapp-float" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.005 21.79h-.005a9.847 9.847 0 0 1-5.031-1.378l-.361-.214-3.741.981.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.892c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652a12.062 12.062 0 0 0 5.71 1.447h.006c6.585 0 11.946-5.336 11.949-11.896 0-3.176-1.24-6.165-3.495-8.411"/></svg>
+</a>
+
+<!-- Chatbot Widget -->
+<button class="chatbot-toggle" onclick="toggleChat()">Chat</button>
+<div class="chatbot-window" id="chatbot-window">
+  <div class="chatbot-header">
+    <div>
+      <div style="font-weight: 800; font-size: 0.95rem;">Asistent George Ilie</div>
+      <div style="font-size: 0.75rem; opacity: 0.9;">● Online — Răspuns Non-Stop</div>
+    </div>
+  </div>
+  <div class="chatbot-messages" id="chat-messages">
+    <div class="chat-msg bot">Bună ziua! Cu ce vă putem ajuta astăzi? Debarasăm orice obiect, evacuăm moloz la groapa de gunoi și pregătim apartamente pentru renovare. Oferim factură!</div>
+  </div>
+  <div class="chatbot-quick-replies" id="quick-replies">
+    <button onclick="sendQuick('Doresc preț pentru evacuare mobilă veche')">Preț mobilă</button>
+    <button onclick="sendQuick('Aveți transport pentru moloz la groapa de gunoi?')">Transport moloz</button>
+    <button onclick="sendQuick('Eliberați pivnițe și boxe de bloc?')">Curățare boxe/pivnițe</button>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="chat-input" placeholder="Scrieți o întrebare..." onkeypress="if(event.key==='Enter')sendMessage()">
+    <button onclick="sendMessage()">Trimite</button>
+  </div>
+</div>
+
+<script>
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// GSAP Animations
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.reveal').forEach(el => {
+  gsap.fromTo(el, 
+    { opacity: 0, y: 30 },
+    { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%' } }
+  );
+});
+
+// Chatbot Functionality
+function toggleChat() {
+  const win = document.getElementById('chatbot-window');
+  win.classList.toggle('open');
+  if(win.classList.contains('open')) document.getElementById('chat-input').focus();
+}
+
+function appendMsg(role, text) {
+  const box = document.getElementById('chat-messages');
+  const d = document.createElement('div');
+  d.className = 'chat-msg ' + (role === 'user' ? 'user' : 'bot');
+  d.textContent = text;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function sendMessage() {
+  const inp = document.getElementById('chat-input');
+  const txt = inp.value.trim();
+  if(!txt) return;
+  inp.value = '';
+  appendMsg('user', txt);
+  document.getElementById('quick-replies').style.display = 'none';
+
+  setTimeout(() => {
+    let resp = 'Pentru o cotație exactă și rapidă în funcție de volum, vă rugăm să ne contactați non-stop la 0754 435 0623 sau pe WhatsApp cu fotografii.';
+    const low = txt.toLowerCase();
+    if(low.includes('mobil') || low.includes('pret') || low.includes('preț')) {
+      resp = 'Prețurile noastre sunt cele mai mici din piață! Acestea variază în funcție de etaj, volumul lucrurilor și dacă aveți nevoie de manipulare. Oferim factură fiscală.';
+    } else if(low.includes('groap') || low.includes('gunoi') || low.includes('moloz')) {
+      resp = 'Da, absolut toate deșeurile din construcții, molozul sau mobila veche sunt transportate în deplină siguranță direct la groapa autorizată de gunoi.';
+    } else if(low.includes('factur') || low.includes('firme')) {
+      resp = 'Da, la cererea clientului emitem factură fiscală pentru toate serviciile de debarasare sau demolări oferite.';
+    }
+    appendMsg('bot', resp);
+  }, 600);
+}
+
+function sendQuick(txt) {
+  document.getElementById('chat-input').value = txt;
+  sendMessage();
+}
+
+// Form Submit
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById('f-name').value;
+  const phone = document.getElementById('f-phone').value;
+  const msg = document.getElementById('f-msg').value;
+  
+  const formattedText = `Bună ziua, domnule George Ilie! Sunt ${name} (${phone}). Doresc o ofertă de preț pentru: ${msg}`;
+  const url = `https://wa.me/40754350623?text=${encodeURIComponent(formattedText)}`;
+  window.open(url, '_blank');
+  e.target.reset();
+}
+</script>
+
+</body>
+</html>
